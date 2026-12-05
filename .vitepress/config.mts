@@ -280,8 +280,8 @@ export default (({mode}) => {
     [
       {
         documentRootPath: "/src",
-        scanStartPath: 'v2',
-        resolvePath: '/v2/',
+        scanStartPath: 'go',
+        resolvePath: '/go/',
         collapsed: false,
         useTitleFromFileHeading: true,
         useTitleFromFrontmatter: true,

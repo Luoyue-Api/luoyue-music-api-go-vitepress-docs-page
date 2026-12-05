@@ -6,14 +6,12 @@ import '@nolebase/vitepress-plugin-enhanced-mark/client/style.css'
 import DefaultTheme from 'vitepress/theme'
 import useLive2D from "./hooks/useLive2D"
 import useBprogress from "./hooks/useBprogress";
-import useRegisterSW from "./hooks/useRegisterSW";
 import useThemeTransition from './hooks/useThemeTransition'
 import {
   NolebaseEnhancedReadabilitiesMenu,
   NolebaseEnhancedReadabilitiesScreenMenu,
 } from '@nolebase/vitepress-plugin-enhanced-readabilities/client'
 
-useRegisterSW()
 useThemeTransition()
 useLive2D()
 useBprogress()
