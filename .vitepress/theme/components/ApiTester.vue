@@ -80,25 +80,27 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   </span>
 
   <Teleport to="body">
-    <div v-if="open" class="api-tester-backdrop" @click.self="close">
-      <div class="api-tester-modal" role="dialog" aria-label="API 测试悬浮窗">
-        <div class="api-tester-header">
-          <span class="api-tester-title">API 在线测试</span>
-          <button type="button" class="api-tester-close" @click="close" aria-label="关闭">×</button>
+    <Transition name="api-tester-fade">
+      <div v-if="open" class="api-tester-backdrop" @click.self="close">
+        <div class="api-tester-modal" role="dialog" aria-label="API 测试悬浮窗">
+          <div class="api-tester-header">
+            <span class="api-tester-title">API 在线测试</span>
+            <button type="button" class="api-tester-close" @click="close" aria-label="关闭">×</button>
+          </div>
+          <div class="api-tester-bar">
+            <input v-model="reqUrl" class="api-tester-input" type="text" />
+            <button type="button" class="api-tester-send" :disabled="loading" @click="runTest">
+              {{ loading ? '请求中...' : '发送' }}
+            </button>
+          </div>
+          <div class="api-tester-meta">
+            <span>状态：<strong>{{ statusText }}</strong></span>
+            <span v-if="durationMs !== null">耗时：<strong>{{ durationMs }} ms</strong></span>
+          </div>
+          <pre class="api-tester-output"><code v-html="highlightedResult"></code></pre>
         </div>
-        <div class="api-tester-bar">
-          <input v-model="reqUrl" class="api-tester-input" type="text" />
-          <button type="button" class="api-tester-send" :disabled="loading" @click="runTest">
-            {{ loading ? '请求中...' : '发送' }}
-          </button>
-        </div>
-        <div class="api-tester-meta">
-          <span>状态：<strong>{{ statusText }}</strong></span>
-          <span v-if="durationMs !== null">耗时：<strong>{{ durationMs }} ms</strong></span>
-        </div>
-        <pre class="api-tester-output"><code v-html="highlightedResult"></code></pre>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -212,4 +214,22 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .api-tester-output :deep(.json-num) { color: #f8c555; }
 .api-tester-output :deep(.json-bool) { color: #ffab70; }
 .api-tester-output :deep(.json-null) { color: #b392f0; }
+
+.api-tester-fade-enter-active,
+.api-tester-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.api-tester-fade-enter-active .api-tester-modal,
+.api-tester-fade-leave-active .api-tester-modal {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.api-tester-fade-enter-from,
+.api-tester-fade-leave-to {
+  opacity: 0;
+}
+.api-tester-fade-enter-from .api-tester-modal,
+.api-tester-fade-leave-to .api-tester-modal {
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+}
 </style>
