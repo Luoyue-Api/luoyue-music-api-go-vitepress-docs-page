@@ -86,7 +86,7 @@ export default withPwa(({mode}) => {
         logo: "/images/pwa-512x512.png",
         socialLinks: [
           {icon: 'github', link: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page'},
-          {icon: 'qq', link: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page'},
+          {icon: 'qq', link: '/qq-group'},
         ],
         nav: [
           {text: '介绍', link: '/jieshao'},
