@@ -287,6 +287,7 @@ export default (({mode}) => {
         useTitleFromFrontmatter: true,
         sortMenusOrderNumericallyFromLink: true,
         includeRootIndexFile: true,
+        rootGroupText: '关于',
         sortFolderTo: 'bottom',
         manualSortFileNameByPriority: ['指南', '音乐模块']
       },
@@ -299,6 +300,7 @@ export default (({mode}) => {
         useTitleFromFrontmatter: true,
         sortMenusOrderNumericallyFromLink: true,
         includeRootIndexFile: true,
+        rootGroupText: '关于',
         manualSortFileNameByPriority: []
       }
     ])
