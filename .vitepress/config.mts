@@ -123,7 +123,7 @@ export default withPwa(({mode}) => {
 
         footer: {
           // message: `<a href="https://beian.miit.gov.cn/" target="_blank">京ICP备20016634号-2</a>`,
-          copyright: `版权所有 © 2023-${new Date().getFullYear()} 落月`,
+          copyright: `版权所有 © 2023-2027 luoyue712 & VincentZyu`,
         },
 
         docFooter: {
