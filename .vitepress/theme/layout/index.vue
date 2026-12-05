@@ -4,7 +4,6 @@ import '@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css'
 import '@nolebase/vitepress-plugin-enhanced-mark/client/style.css'
 
 import DefaultTheme from 'vitepress/theme'
-import useLive2D from "./hooks/useLive2D"
 import useBprogress from "./hooks/useBprogress";
 import useThemeTransition from './hooks/useThemeTransition'
 import {
@@ -13,7 +12,6 @@ import {
 } from '@nolebase/vitepress-plugin-enhanced-readabilities/client'
 
 useThemeTransition()
-useLive2D()
 useBprogress()
 
 </script>
