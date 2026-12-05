@@ -286,8 +286,7 @@ export default (({mode}) => {
         useTitleFromFileHeading: true,
         useTitleFromFrontmatter: true,
         sortMenusOrderNumericallyFromLink: true,
-        includeRootIndexFile: true,
-        rootGroupText: '关于',
+        includeRootIndexFile: false,
         sortFolderTo: 'bottom',
         manualSortFileNameByPriority: ['指南', '音乐模块']
       },
@@ -299,8 +298,7 @@ export default (({mode}) => {
         useTitleFromFileHeading: true,
         useTitleFromFrontmatter: true,
         sortMenusOrderNumericallyFromLink: true,
-        includeRootIndexFile: true,
-        rootGroupText: '关于',
+        includeRootIndexFile: false,
         manualSortFileNameByPriority: []
       }
     ])
