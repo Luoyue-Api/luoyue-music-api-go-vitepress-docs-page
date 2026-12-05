@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{
   url: string
@@ -39,6 +39,26 @@ async function runTest() {
   }
 }
 
+function highlightJson(str: string): string {
+  const esc = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return esc.replace(
+    /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+    (match) => {
+      let cls = 'json-num'
+      if (match.startsWith('"')) {
+        cls = match.endsWith(':') ? 'json-key' : 'json-str'
+      } else if (/true|false/.test(match)) {
+        cls = 'json-bool'
+      } else if (/null/.test(match)) {
+        cls = 'json-null'
+      }
+      return `<span class="${cls}">${match}</span>`
+    }
+  )
+}
+
+const highlightedResult = computed(() => highlightJson(resultText.value))
+
 function close() {
   open.value = false
 }
@@ -76,7 +96,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <span>状态：<strong>{{ statusText }}</strong></span>
           <span v-if="durationMs !== null">耗时：<strong>{{ durationMs }} ms</strong></span>
         </div>
-        <pre class="api-tester-output"><code>{{ resultText }}</code></pre>
+        <pre class="api-tester-output"><code v-html="highlightedResult"></code></pre>
       </div>
     </div>
   </Teleport>
@@ -187,4 +207,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border-top: 1px solid var(--vp-c-divider);
   flex: 1;
 }
+.api-tester-output :deep(.json-key) { color: #79b8ff; }
+.api-tester-output :deep(.json-str) { color: #9ecbff; }
+.api-tester-output :deep(.json-num) { color: #f8c555; }
+.api-tester-output :deep(.json-bool) { color: #ffab70; }
+.api-tester-output :deep(.json-null) { color: #b392f0; }
 </style>
