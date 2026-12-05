@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
+    "dev": "vitepress dev --port 61206",
     "build": "vitepress build",
     "preview": "vitepress build && vitepress preview"
   },
