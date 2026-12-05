@@ -11,6 +11,6 @@
 
 ```bash
 npm ci
-npm run dev
+npm run dev    # 本地预览: http://localhost:61206/luoyue-music-api-go-vitepress-docs-page/
 npm run build
 ```
