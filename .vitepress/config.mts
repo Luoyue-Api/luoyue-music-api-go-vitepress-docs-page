@@ -15,6 +15,7 @@ const description = "介绍";
 export default withPwa(({mode}) => {
   const env = loadEnv(mode, process.cwd());
   return withSidebar({
+      base: '/luoyue-music-api-go-vitepress-docs-page/',
       lang: 'zh-CN',
       title: title,
       description: description,
