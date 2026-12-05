@@ -89,7 +89,7 @@ export default (({mode}) => {
           {icon: 'qq', link: basePath + 'go/关于/intro'},
         ],
         nav: [
-          {text: '介绍', link: '/jieshao'},
+          {text: '介绍', link: '/go/关于/intro'},
         ],
         search: {
           provider: "local",
