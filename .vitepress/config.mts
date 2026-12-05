@@ -292,21 +292,32 @@ export default (({mode}) => {
     ]);
   const sortByOrder = (items: any[], order: string[]) => {
     if (!Array.isArray(items)) return items;
+    const norm = (s: any) => String(s || '').replace(/\s+/g, '');
     return [...items].sort((a, b) => {
-      const ia = order.indexOf(a?.text);
-      const ib = order.indexOf(b?.text);
+      const ia = order.indexOf(norm(a?.text));
+      const ib = order.indexOf(norm(b?.text));
       return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
     });
   };
-  const goSidebar = (cfg as any)?.themeConfig?.sidebar?.['/go/'];
-  if (Array.isArray(goSidebar)) {
-    const sorted = sortByOrder(goSidebar, ['关于', '指南', '音乐模块']);
+  const sb = (cfg as any)?.themeConfig?.sidebar;
+  const sortSidebarArr = (arr: any[]) => {
+    const sorted = sortByOrder(arr, ['关于', '指南', '音乐模块']);
     for (const grp of sorted) {
-      if (grp?.text === '音乐模块' && Array.isArray(grp.items)) {
+      if (normText(grp?.text) === '音乐模块' && Array.isArray(grp.items)) {
         grp.items = sortByOrder(grp.items, ['网易云音乐', 'QQ音乐', '酷狗音乐']);
       }
     }
-    (cfg as any).themeConfig.sidebar['/go/'] = sorted;
+    return sorted;
+  };
+  const normText = (s: any) => String(s || '').replace(/\s+/g, '');
+  if (Array.isArray(sb)) {
+    (cfg as any).themeConfig.sidebar = sortSidebarArr(sb);
+  } else if (sb && typeof sb === 'object') {
+    for (const k of Object.keys(sb)) {
+      if (Array.isArray(sb[k])) {
+        sb[k] = sortSidebarArr(sb[k]);
+      }
+    }
   }
   return cfg;
 })
