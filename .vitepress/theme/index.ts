@@ -3,6 +3,7 @@ import giscusTalk from 'vitepress-plugin-comment-with-giscus'
 import {type Theme, useData, useRoute} from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import Layout from './layout/index.vue'
+import ApiTester from './components/ApiTester.vue'
 
 import TwoslashFloatingVue from '@shikijs/vitepress-twoslash/client'
 import {NolebaseGitChangelogPlugin} from '@nolebase/vitepress-plugin-git-changelog/client'
@@ -52,6 +53,7 @@ export default {
     );
   },
   enhanceApp({app}) {
+    app.component('ApiTester', ApiTester)
     app.use(TwoslashFloatingVue)
       .use(NolebaseGitChangelogPlugin)
       .use(NolebasePagePropertiesPlugin<DynamicProperty<string>>(), {

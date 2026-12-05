@@ -1,0 +1,190 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const props = defineProps<{
+  url: string
+  label?: string
+}>()
+
+const open = ref(false)
+const loading = ref(false)
+const reqUrl = ref(props.url)
+const statusText = ref('')
+const durationMs = ref<number | null>(null)
+const resultText = ref('')
+
+async function runTest() {
+  open.value = true
+  loading.value = true
+  statusText.value = '请求中...'
+  durationMs.value = null
+  resultText.value = ''
+  const t0 = performance.now()
+  try {
+    const res = await fetch(reqUrl.value)
+    durationMs.value = Math.round(performance.now() - t0)
+    statusText.value = `${res.status} ${res.statusText}`
+    const txt = await res.text()
+    try {
+      resultText.value = JSON.stringify(JSON.parse(txt), null, 2)
+    } catch {
+      resultText.value = txt
+    }
+  } catch (err: any) {
+    durationMs.value = Math.round(performance.now() - t0)
+    statusText.value = '请求失败'
+    resultText.value = String(err?.message || err)
+  } finally {
+    loading.value = false
+  }
+}
+
+function close() {
+  open.value = false
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && open.value) close()
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
+</script>
+
+<template>
+  <span class="api-tester-inline">
+    <a :href="url" target="_blank" rel="noreferrer">{{ url }}</a>
+    <button type="button" class="api-tester-btn" @click="runTest">
+      {{ label || '测试该示例' }}
+    </button>
+  </span>
+
+  <Teleport to="body">
+    <div v-if="open" class="api-tester-backdrop" @click.self="close">
+      <div class="api-tester-modal" role="dialog" aria-label="API 测试悬浮窗">
+        <div class="api-tester-header">
+          <span class="api-tester-title">API 在线测试</span>
+          <button type="button" class="api-tester-close" @click="close" aria-label="关闭">×</button>
+        </div>
+        <div class="api-tester-bar">
+          <input v-model="reqUrl" class="api-tester-input" type="text" />
+          <button type="button" class="api-tester-send" :disabled="loading" @click="runTest">
+            {{ loading ? '请求中...' : '发送' }}
+          </button>
+        </div>
+        <div class="api-tester-meta">
+          <span>状态：<strong>{{ statusText }}</strong></span>
+          <span v-if="durationMs !== null">耗时：<strong>{{ durationMs }} ms</strong></span>
+        </div>
+        <pre class="api-tester-output"><code>{{ resultText }}</code></pre>
+      </div>
+    </div>
+  </Teleport>
+</template>
+
+<style scoped>
+.api-tester-inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.api-tester-btn {
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.api-tester-btn:hover {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+.api-tester-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 20px;
+}
+.api-tester-modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: 75vh;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.api-tester-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-weight: 600;
+}
+.api-tester-close {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--vp-c-text-2);
+}
+.api-tester-close:hover {
+  color: var(--vp-c-text-1);
+}
+.api-tester-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 6px;
+}
+.api-tester-input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+.api-tester-send {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  cursor: pointer;
+}
+.api-tester-send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.api-tester-meta {
+  display: flex;
+  gap: 16px;
+  padding: 4px 14px 8px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.api-tester-output {
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--vp-c-bg-alt);
+  border-top: 1px solid var(--vp-c-divider);
+  flex: 1;
+}
+</style>

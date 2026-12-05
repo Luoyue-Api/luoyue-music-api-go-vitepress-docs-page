@@ -289,17 +289,6 @@ export default (({mode}) => {
         includeRootIndexFile: false,
         sortFolderTo: 'bottom',
         manualSortFileNameByPriority: ['指南', '音乐模块']
-      },
-      {
-        documentRootPath: "/src",
-        scanStartPath: 'v1',
-        resolvePath: '/v1/',
-        collapsed: false,
-        useTitleFromFileHeading: true,
-        useTitleFromFrontmatter: true,
-        sortMenusOrderNumericallyFromLink: true,
-        includeRootIndexFile: false,
-        manualSortFileNameByPriority: []
       }
     ])
 })

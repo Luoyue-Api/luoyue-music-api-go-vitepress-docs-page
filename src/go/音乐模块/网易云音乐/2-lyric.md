@@ -12,8 +12,7 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease/lyric?id=2078368206
-
+- <ApiTester url="https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease/lyric?id=2078368206" />
 ## 请求参数
 
 | 参数名 | 是否必选 | 数据类型 | 说明   |
