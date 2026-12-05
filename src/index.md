@@ -3,26 +3,27 @@
 layout: home
 
 hero:
-  name: "落月API"
-  text: "为开发者提供高效、稳定、便捷的接口"
+  name: "落月音乐API"
+  text: "神秘音乐接口喵喵喵~"
+  tagline: "支持网易云音乐 · QQ 音乐 · 酷狗音乐（Cloudflare 加速直连）"
   image:
     src: /images/pwa-512x512.png
-    alt: 落月
+    alt: Luoyue API
   actions:
     - theme: brand
       text: 开始使用
       link: /v2
     - theme: alt
-      text: Github
+      text: GitHub 仓库
       link: https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page
 
 features:
-  - title: 高效性
-    details: 落月API使用了协程等技术，确保在高并发场景下提供高效且高质量的服务。
-  - title: 稳定性
-    details: 项目采用了接口参数校验、异常处理、日志等技术，确保接口的稳定性和高质量。
-  - title: 便捷性
-    details: 落月API设计简洁易用，提供了详细的文档，帮助开发者快速上手并集成到自己的项目中。
-  - title: 高质量
-    details: 项目严格遵循高质量编码规范，确保代码的可维护性和可读性。
+  - title: 多平台音乐解析
+    details: 统一提供网易云音乐、QQ 音乐、酷狗音乐的歌曲搜索、音频直链与歌词获取接口。
+  - title: Go + Gin 高性能
+    details: 基于 Go 语言与 Gin 框架构建，低内存占用、高并发响应，兼容原版 v2 接口契约。
+  - title: Cloudflare 公开加速
+    details: 公开文档示例统一接入 Cloudflare 边缘节点（https://luoyue-api-cf.vincentzyu233.cn/），稳定直连。
+  - title: 开源与社区支持
+    details: 文档与代码持续维护，遇到问题可在 GitHub 提 Issue 或加入 QQ 交流群反馈。
 ---
