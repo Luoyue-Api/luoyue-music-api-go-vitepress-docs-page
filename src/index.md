@@ -14,7 +14,7 @@ hero:
       link: /v2
     - theme: alt
       text: Github
-      link: https://github.com/lvluoyue/api-doc
+      link: https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page
 
 features:
   - title: 高效性

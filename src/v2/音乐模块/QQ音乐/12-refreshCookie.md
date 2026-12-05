@@ -13,7 +13,7 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/tencent/cookie?uin=1569097443&musickey=Q_H_L_59H1q......
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/cookie?uin=1569097443&musickey=Q_H_L_59H1q......
 
 ## 请求参数
 

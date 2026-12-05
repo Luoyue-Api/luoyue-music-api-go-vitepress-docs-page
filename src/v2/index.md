@@ -11,7 +11,7 @@ api后端使用webman框架(https://www.workerman.net)
 ## 关于域名
 
 [doc.vkeys.cn](https://doc.vkeys.cn "doc.vkeys.cn") 相关接口文档  
-[api.vkeys.cn](https://api.vkeys.cn "api.vkeys.cn") 后端接口域名
+[luoyue-api-cf.vincentzyu233.cn](https://luoyue-api-cf.vincentzyu233.cn "luoyue-api-cf.vincentzyu233.cn") 后端接口域名
 
 ## API路径及请求规范
 
@@ -52,4 +52,4 @@ QPS限制：`暂无`
 
 ## 整站调用量（待实现）
 
-https://api.vkeys.cn/Call
+https://luoyue-api-cf.vincentzyu233.cn/Call

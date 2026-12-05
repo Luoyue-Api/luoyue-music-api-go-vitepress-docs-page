@@ -13,9 +13,9 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/netease?word=勾指起誓
-- https://api.vkeys.cn/v2/music/netease?word=勾指起誓&choose=2&quality=9
-- https://api.vkeys.cn/v2/music/netease?id=1345872140
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease?word=勾指起誓
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease?word=勾指起誓&choose=2&quality=9
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease?id=1345872140
 
 ## 请求参数
 

@@ -20,7 +20,7 @@ export default () => {
       const {loadOml2d} = import.meta.env.DEV ? await import('oh-my-live2d') : window.OML2D
       let models: ModelOptions[]
       try {
-        models = (await axios.get('https://api.vkeys.cn/system/info/live2d')).data.data || modelsData
+        models = (await axios.get('https://luoyue-api-cf.vincentzyu233.cn/system/info/live2d')).data.data || modelsData
       } catch (e) {
         models = modelsData as ModelOptions[]
       }

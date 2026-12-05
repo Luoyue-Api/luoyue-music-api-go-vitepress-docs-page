@@ -22,7 +22,7 @@ export default withPwa(({mode}) => {
         ...env
       },
       sitemap: {
-        hostname: 'https://doc.vkeys.cn/'
+        hostname: 'https://luoyue-api-cf.vincentzyu233.cn/'
       },
       metaChunk: true,
       // mpa: true,
@@ -85,20 +85,11 @@ export default withPwa(({mode}) => {
         // https://vitepress.dev/reference/default-theme-config
         logo: "/images/pwa-512x512.png",
         socialLinks: [
-          {icon: 'github', link: 'https://github.com/lvluoyue/api-doc'},
-          {icon: 'qq', link: 'https://github.com/lvluoyue/api-doc'},
+          {icon: 'github', link: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page'},
+          {icon: 'qq', link: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page'},
         ],
         nav: [
           {text: '介绍', link: '/jieshao'},
-          {text: 'MCP服务器', link: '/mcp'},
-          {
-            text: '版本',
-            items: [
-              {text: 'v3', link: '/v3'},
-              {text: 'v2', link: '/v2'},
-              {text: 'v1', link: '/v1'},
-            ]
-          }
         ],
         search: {
           provider: "local",
@@ -146,7 +137,7 @@ export default withPwa(({mode}) => {
         },
 
         editLink: {
-          pattern: 'https://github.com/lvluoyue/api-doc/edit/main/src/:path'
+          pattern: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page/edit/main/src/:path'
         },
 
         lastUpdated: {
@@ -287,18 +278,6 @@ export default withPwa(({mode}) => {
       },
     },
     [
-      {
-        documentRootPath: "/src",
-        scanStartPath: 'v3',
-        resolvePath: '/v3/',
-        collapsed: false,
-        useTitleFromFileHeading: true,
-        useTitleFromFrontmatter: true,
-        sortMenusOrderNumericallyFromLink: true,
-        includeRootIndexFile: true,
-        sortFolderTo: 'bottom',
-        manualSortFileNameByPriority: ['指南', '音乐模块', '搜索相关接口']
-      },
       {
         documentRootPath: "/src",
         scanStartPath: 'v2',

@@ -8,8 +8,8 @@
 
 - ## 关于域名
   [doc.vkeys.cn](https://doc.vkeys.cn "doc.vkeys.cn") 相关接口文档
-  [api.vkeys.cn](https://api.vkeys.cn "api.vkeys.cn") 后端接口域名
-  [api.epdd.cn](https://api.epdd.cn "api.vkeys.cn") 后端接口备用域名，用于测试
+  [luoyue-api-cf.vincentzyu233.cn](https://luoyue-api-cf.vincentzyu233.cn "luoyue-api-cf.vincentzyu233.cn") 后端接口域名
+  [api.epdd.cn](https://api.epdd.cn "luoyue-api-cf.vincentzyu233.cn") 后端接口备用域名，用于测试
 
 - ## API路径及请求规范
    - 第二版- API：https://{域名}/v2/{接口分类}/{接口功能}
@@ -44,4 +44,4 @@
 
 
 - ##  整站调用量（待实现）
-https://api.vkeys.cn/Call
+https://luoyue-api-cf.vincentzyu233.cn/Call

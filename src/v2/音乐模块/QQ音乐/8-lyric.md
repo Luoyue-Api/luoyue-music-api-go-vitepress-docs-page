@@ -11,8 +11,8 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/tencent/lyric?id=213836590
-- https://api.vkeys.cn/v2/music/tencent/lyric?mid=001CJxVG1yppB0
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/lyric?id=213836590
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/lyric?mid=001CJxVG1yppB0
 
 ## 请求参数
 

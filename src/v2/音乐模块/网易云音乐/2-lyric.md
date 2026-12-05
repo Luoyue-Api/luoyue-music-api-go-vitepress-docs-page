@@ -12,7 +12,7 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/netease/lyric?id=2078368206
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/netease/lyric?id=2078368206
 
 ## 请求参数
 
@@ -36,4 +36,4 @@
 
 ## 备注
 
-- [点击查看调用信息](https://api.vkeys.cn/V1/Music/Netease/Lyric/Call "点击查看调用信息")
+- [点击查看调用信息](https://luoyue-api-cf.vincentzyu233.cn/V1/Music/Netease/Lyric/Call "点击查看调用信息")

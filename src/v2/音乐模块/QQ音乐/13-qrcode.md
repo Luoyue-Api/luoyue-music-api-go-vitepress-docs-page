@@ -11,7 +11,7 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/tencent/qrcode
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/qrcode
 
 ## 请求参数
 
@@ -26,7 +26,7 @@
 <div v-if="showQRCodeModal" class="qr-code-modal">
   <div class="qr-code-modal-content">
     <span class="qr-code-close" @click="showQRCodeModal = false">&times;</span>
-      <VPImage v-if="showQRCodeModal" image="https://api.vkeys.cn/v2/music/tencent/qrcode" alt="QR Code"></VPImage>
+      <VPImage v-if="showQRCodeModal" image="https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/qrcode" alt="QR Code"></VPImage>
   </div>
 </div>
 

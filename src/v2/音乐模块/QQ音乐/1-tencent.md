@@ -12,11 +12,11 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/tencent?word=狐妖小红娘
-- https://api.vkeys.cn/v2/music/tencent?word=狐妖小红娘&choose=1&quality=8
-- https://api.vkeys.cn/v2/music/tencent?id=105648974
-- https://api.vkeys.cn/v2/music/tencent?mid=0023CVP23SH17s
-- https://api.vkeys.cn/v2/music/tencent?mid=0023CVP23SH17s&ekey=1
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent?word=狐妖小红娘
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent?word=狐妖小红娘&choose=1&quality=8
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent?id=105648974
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent?mid=0023CVP23SH17s
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent?mid=0023CVP23SH17s&ekey=1
 
 ## 请求参数
 
@@ -144,7 +144,7 @@
         "link": "https://i.y.qq.com/v8/playsong.html?songmid=0023CVP23SH17s&type=0",
         "size": "56.05MB",
         "kbps": "1862kbps",
-        "url": "http://ws.stream.qqmusic.qq.com/F000003t4TGX46UGp7.flac?guid=api.vkeys.cn&vkey=F052EA8F74368F9021DE77360BA46DD0F10BC87EA5749271DC4B1F50258B00C258FC2D95EEB95A516470289AC1A11FE56AF09877E8225816&uin=3503185131&fromtag=119114",
+        "url": "http://ws.stream.qqmusic.qq.com/F000003t4TGX46UGp7.flac?guid=luoyue-api-cf.vincentzyu233.cn&vkey=F052EA8F74368F9021DE77360BA46DD0F10BC87EA5749271DC4B1F50258B00C258FC2D95EEB95A516470289AC1A11FE56AF09877E8225816&uin=3503185131&fromtag=119114",
         "ekey": ""
     },
     "time": "2024-08-01 12:25:49",

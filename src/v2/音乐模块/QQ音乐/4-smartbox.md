@@ -11,7 +11,7 @@
 - `GET` / `POST`
 
 ## 请求示例
-- https://api.vkeys.cn/v2/music/tencent/search/smartbox?word=狐妖小红娘
+- https://luoyue-api-cf.vincentzyu233.cn/v2/music/tencent/search/smartbox?word=狐妖小红娘
 
 ## 请求参数
 
