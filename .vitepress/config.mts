@@ -12,7 +12,7 @@ const title = "落月API";
 const description = "介绍";
 
 // https://vitepress.dev/reference/site-config
-export default withPwa(({mode}) => {
+export default (({mode}) => {
   const env = loadEnv(mode, process.cwd());
   return withSidebar({
       lang: 'zh-CN',
@@ -86,7 +86,7 @@ export default withPwa(({mode}) => {
         logo: "/images/pwa-512x512.png",
         socialLinks: [
           {icon: 'github', link: 'https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page'},
-          {icon: 'qq', link: '/qq-group'},
+          {icon: 'qq', link: basePath + 'qq-group'},
         ],
         nav: [
           {text: '介绍', link: '/jieshao'},

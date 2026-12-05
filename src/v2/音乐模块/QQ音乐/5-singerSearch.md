@@ -1,4 +1,4 @@
-# 歌手搜索API <Badge type="tip" text="V2" />
+# 歌手搜索 <Badge type="tip" text="V2" />
 
 ## 简要描述
 

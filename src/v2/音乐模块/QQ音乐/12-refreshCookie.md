@@ -1,4 +1,4 @@
-# cookie刷新API <Badge type="tip" text="V2" />
+# cookie刷新 <Badge type="tip" text="V2" />
 
 ## 简要描述
 

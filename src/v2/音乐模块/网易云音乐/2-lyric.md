@@ -1,4 +1,4 @@
-# 歌词API <Badge type="tip" text="V2" />
+# 歌词 <Badge type="tip" text="V2" />
 
 ## 简要描述
 
