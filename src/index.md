@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: "落月音乐API"
+  name: "落月音乐API-Go"
   text: "神秘音乐接口喵喵喵~"
   tagline: "支持网易云音乐 · QQ 音乐 · 酷狗音乐（Cloudflare 加速直连）"
   image:
