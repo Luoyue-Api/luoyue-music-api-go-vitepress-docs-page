@@ -14,7 +14,7 @@ const description = "介绍";
 // https://vitepress.dev/reference/site-config
 export default (({mode}) => {
   const env = loadEnv(mode, process.cwd());
-  return withSidebar({
+  const cfg = withSidebar({
       lang: 'zh-CN',
       title: title,
       description: description,
@@ -289,5 +289,24 @@ export default (({mode}) => {
         includeRootIndexFile: false,
         manualSortFileNameByPriority: ['关于', '指南', '音乐模块', '网易云音乐', 'QQ音乐', '酷狗音乐']
       }
-    ])
+    ]);
+  const sortByOrder = (items: any[], order: string[]) => {
+    if (!Array.isArray(items)) return items;
+    return [...items].sort((a, b) => {
+      const ia = order.indexOf(a?.text);
+      const ib = order.indexOf(b?.text);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+  };
+  const goSidebar = (cfg as any)?.themeConfig?.sidebar?.['/go/'];
+  if (Array.isArray(goSidebar)) {
+    const sorted = sortByOrder(goSidebar, ['关于', '指南', '音乐模块']);
+    for (const grp of sorted) {
+      if (grp?.text === '音乐模块' && Array.isArray(grp.items)) {
+        grp.items = sortByOrder(grp.items, ['网易云音乐', 'QQ音乐', '酷狗音乐']);
+      }
+    }
+    (cfg as any).themeConfig.sidebar['/go/'] = sorted;
+  }
+  return cfg;
 })
