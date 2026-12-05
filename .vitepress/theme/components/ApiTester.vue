@@ -12,6 +12,21 @@ const reqUrl = ref(props.url)
 const statusText = ref('')
 const durationMs = ref<number | null>(null)
 const resultText = ref('')
+const copiedUrl = ref(false)
+const copiedResult = ref(false)
+
+async function copyText(text: string, target: 'url' | 'result') {
+  try {
+    await navigator.clipboard.writeText(text)
+    if (target === 'url') {
+      copiedUrl.value = true
+      setTimeout(() => (copiedUrl.value = false), 1500)
+    } else {
+      copiedResult.value = true
+      setTimeout(() => (copiedResult.value = false), 1500)
+    }
+  } catch {}
+}
 
 async function runTest() {
   open.value = true
@@ -77,6 +92,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <button type="button" class="api-tester-btn" @click="runTest">
       {{ label || '测试该示例' }}
     </button>
+    <button type="button" class="api-tester-btn api-tester-btn-copy" @click="copyText(url, 'url')">
+      {{ copiedUrl ? '已复制' : '复制该示例' }}
+    </button>
   </span>
 
   <Teleport to="body">
@@ -96,6 +114,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           <div class="api-tester-meta">
             <span>状态：<strong>{{ statusText }}</strong></span>
             <span v-if="durationMs !== null">耗时：<strong>{{ durationMs }} ms</strong></span>
+            <button v-if="resultText" type="button" class="api-tester-copy-res" @click="copyText(resultText, 'result')">
+              {{ copiedResult ? '已复制' : '复制' }}
+            </button>
           </div>
           <pre class="api-tester-output"><code v-html="highlightedResult"></code></pre>
         </div>
@@ -194,10 +215,25 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 }
 .api-tester-meta {
   display: flex;
+  align-items: center;
   gap: 16px;
   padding: 4px 14px 8px;
   font-size: 12px;
   color: var(--vp-c-text-2);
+}
+.api-tester-copy-res {
+  margin-left: auto;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+}
+.api-tester-copy-res:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
 }
 .api-tester-output {
   margin: 0;
