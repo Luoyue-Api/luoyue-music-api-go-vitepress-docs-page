@@ -26,14 +26,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20 # 推荐使用 LTS 版本（如 18.x 或 20.x）
+          node-version: 22 # 推荐使用 LTS 版本（如 18.x 或 20.x）
           cache: npm # 启用 npm 依赖缓存
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Install dependencies
-        run: yarn
+        run: npm ci
 
       - name: Build VitePress
         run: yarn run build # 确保 package.json 中有 "build": "vitepress build"
