@@ -7,7 +7,7 @@ import {withPwa} from "@vite-pwa/vitepress";
 // @ts-ignore
 import markdownItTaskCheckbox from 'markdown-it-task-checkbox'
 
-const basePath = '/'
+const basePath = '/luoyue-music-api-go-vitepress-docs-page/'
 const title = "落月API";
 const description = "介绍";
 
@@ -15,7 +15,6 @@ const description = "介绍";
 export default withPwa(({mode}) => {
   const env = loadEnv(mode, process.cwd());
   return withSidebar({
-      base: '/luoyue-music-api-go-vitepress-docs-page/',
       lang: 'zh-CN',
       title: title,
       description: description,
