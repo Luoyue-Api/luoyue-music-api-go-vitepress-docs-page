@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vitepress dev --port 61206",
     "build": "vitepress build",
-    "preview": "vitepress build && vitepress preview"
+    "preview": "vitepress build && vitepress preview",
+    "test:api": "node scripts/test-all-apis.mjs"
   },
   "keywords": [],
   "author": "",
