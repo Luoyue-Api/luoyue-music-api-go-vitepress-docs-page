@@ -12,7 +12,7 @@ hero:
   actions:
     - theme: brand
       text: 开始使用
-      link: /go
+      link: /go/关于/intro
     - theme: alt
       text: GitHub 仓库
       link: https://github.com/Luoyue-Api/luoyue-music-api-go-vitepress-docs-page

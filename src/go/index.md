@@ -1,16 +1,24 @@
-# 前言
+---
+layout: page
+title: 正在跳转
+---
 
-喵喵喵 神秘音乐api
+<script setup>
+import { onMounted } from 'vue'
+import { withBase } from 'vitepress'
 
-## Base URL
+const target = withBase('/go/关于/intro.html')
 
-* **后端接口域名（Cloudflare 加速）**：`https://luoyue-api-cf.vincentzyu233.cn`
-* 支持 `GET` 和 `POST` 请求，接口路径统一为 `/v2/music/...`（网易云音乐、QQ 音乐、酷狗音乐）。
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.location.replace(target)
+  }
+})
+</script>
 
-## QQ 交流群
-
-遇到使用问题可以加群并艾特维护者 **@VincentZyu**：
-
-<div style="margin-top: 16px;">
-  <img src="/qq-group-qrcode.jpg" alt="QQ 交流群二维码" style="max-width: 280px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);" />
+<div style="padding: 48px 24px; text-align: center;">
+  <p>正在跳转到前言页面…</p>
+  <p style="margin-top: 12px;">
+    如果没有自动跳转，请点击 <a :href="target">前往前言</a>。
+  </p>
 </div>
